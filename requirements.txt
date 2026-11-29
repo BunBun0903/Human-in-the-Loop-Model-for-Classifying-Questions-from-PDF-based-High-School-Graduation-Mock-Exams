@@ -1,0 +1,13 @@
+# Thư viện cho bot phân loại câu hỏi (model_trainer_discord.py)
+# Lưu ý: các mốc phiên bản dưới đây là ƯỚC ĐOÁN (mã gốc không ghi phiên bản).
+# Chỉ có discord.py>=2.4 là bắt buộc chắc chắn, vì discord.Poll / raw_poll_vote_add / end_poll
+# chỉ có từ bản 2.4. Đã chạy thử phần logic với discord.py 2.7.1 và scikit-learn 1.9.1.
+
+discord.py>=2.4
+scikit-learn>=1.3        # SGDClassifier(loss="log_loss") cần >= 1.1
+numpy>=1.24
+pandas>=2.0              # data_collector.py
+pymupdf>=1.24            # rect_processor.py (import pymupdf cần >= 1.24.3)
+torch>=2.0               # tensorConverter.py (PhoBERT chạy CPU là đủ)
+transformers>=4.30       # tải vinai/phobert-base
+pyvi>=0.1.1              # ViTokenizer tách từ tiếng Việt
